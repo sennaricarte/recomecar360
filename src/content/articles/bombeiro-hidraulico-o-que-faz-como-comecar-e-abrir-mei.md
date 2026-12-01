@@ -28,7 +28,7 @@ focusKeyword: "bombeiro hidráulico"
 <ul>
 <li>Instalar pontos de água, registros e válvulas.</li>
 <li>Trocar canos e conexões danificados, corroídos ou antigos.</li>
-<li>Consertar vazamentos em paredes, pisos e torneiras.</li>
+<li>Consertar vazamentos em paredes, pisos e torneiras. Para os escondidos, existe o serviço de <a href="/blog/caca-vazamento-o-que-e-como-funciona-e-como-trabalhar-na-area/">caça-vazamento</a>.</li>
 <li>Conectar vasos sanitários, pias, chuveiros e tanques à rede de água e esgoto.</li>
 <li>Instalar pressurizadores e bombas em sistemas hidráulicos.</li>
 <li>Montar e fazer manutenção em sistemas de aquecimento de água.</li>

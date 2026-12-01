@@ -49,7 +49,7 @@ focusKeyword: "encanador"
 
 <ul>
 <li>Manutenção preventiva das redes de água e esgoto.</li>
-<li>Conserto de vazamentos em áreas comuns.</li>
+<li>Conserto de vazamentos em áreas comuns, com apoio de <a href="/blog/caca-vazamento-o-que-e-como-funciona-e-como-trabalhar-na-area/">caça-vazamento</a> quando o ponto está escondido.</li>
 <li>Apoio em reformas de unidades e de halls.</li>
 <li>Acompanhamento de bombas e pressurizadores.</li>
 </ul>
