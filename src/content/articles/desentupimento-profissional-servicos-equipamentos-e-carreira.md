@@ -58,7 +58,7 @@ focusKeyword: "desentupimento profissional"
 <ul>
 <li><strong>Desentupidor manual e sonda:</strong> resolvem casos simples em pias, ralos e vasos.</li>
 <li><strong>Máquina rotativa com cabo de aço:</strong> alcança trechos maiores de tubulação e rompe o que está obstruindo.</li>
-<li><strong>Hidrojateamento:</strong> usa água em alta pressão para limpar a parede interna dos tubos.</li>
+<li><strong><a href="/blog/hidrojateamento-o-que-e-como-funciona-e-como-trabalhar-na-area/">Hidrojateamento</a>:</strong> usa água em alta pressão para limpar a parede interna dos tubos.</li>
 <li><strong>Câmera de inspeção:</strong> mostra o interior da tubulação e ajuda a achar a causa.</li>
 </ul>
 

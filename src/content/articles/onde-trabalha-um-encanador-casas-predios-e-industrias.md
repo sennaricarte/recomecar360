@@ -125,6 +125,8 @@ focusKeyword: "encanador"
 <li>Atender chamados de rotina e de urgência.</li>
 </ul>
 
+<p>Nessas empresas, é comum o uso do hidrojato, que limpa tubulações com água em alta pressão. Entenda a técnica em <a href="/blog/hidrojateamento-o-que-e-como-funciona-e-como-trabalhar-na-area/">hidrojateamento: o que é, como funciona e como trabalhar na área</a>.</p>
+
 <p><strong>O que pesa aqui:</strong> agilidade, bom atendimento e disposição para trabalhar com equipamentos e em horários variados. Para quem está começando, a função de ajudante é um caminho para aprender o serviço em campo e conhecer as máquinas usadas no dia a dia.</p>
 
 <p>Para se candidatar, entre em contato com a empresa e pergunte sobre vagas. A existência de oportunidades depende de cada empresa e do momento. Saiba mais sobre a rotina e os cuidados da área em <a href="/blog/desentupimento-profissional-servicos-equipamentos-e-carreira/">desentupimento profissional: serviços, equipamentos e como trabalhar na área</a>.</p>
