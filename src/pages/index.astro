@@ -63,6 +63,7 @@ const stats = [
   { value: '5.753', label: 'pessoas desenvolvidas' },
   { value: '2.718', label: 'qualificados profissionalmente' },
   { value: '1.356', label: 'inseridos no mercado de trabalho' },
+  { value: 'R$ 4 mi', label: 'de economia estimada ao Estado' },
 ];
 
 const journeySteps = [
@@ -177,7 +178,7 @@ const icons: Record<string, string> = {
   award: '<circle cx="12" cy="8" r="6" /><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11" />',
 };
 
-const statIcons = ['users', 'heart', 'award', 'briefcase'];
+const statIcons = ['users', 'heart', 'award', 'briefcase', 'coins'];
 
 const helpSteps = [
   {
@@ -1181,12 +1182,18 @@ const helpSteps = [
   }
 
   .impact__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.25rem 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .impact__grid > li {
+    flex: 1 1 11rem;
+    max-width: 15rem;
   }
 
   .stat-card {
@@ -1511,9 +1518,6 @@ const helpSteps = [
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .impact__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
   }
 
   @media (min-width: 900px) {
@@ -1581,9 +1585,6 @@ const helpSteps = [
       grid-template-columns: repeat(4, 1fr);
     }
 
-    .impact__grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
