@@ -26,110 +26,196 @@ const projectLinks = [
   { href: '/de-quebrada-em-quebrada', label: 'De Quebrada em Quebrada' },
 ];
 
+const contactEmail = 'atendimento@recomecar360.org';
+const whatsappChannelUrl = 'https://whatsapp.com/channel/0029Va8Wczg05MUbz1KJ2a3c';
+
+const socialLinks = [
+  {
+    href: 'https://www.instagram.com/recomecar360',
+    label: 'Instagram do Instituto Recomeçar',
+    icon: 'instagram',
+  },
+  {
+    href: 'https://www.linkedin.com/company/instituto-recomecar/?originalSubdomain=br',
+    label: 'LinkedIn do Instituto Recomeçar',
+    icon: 'linkedin',
+  },
+  {
+    href: 'https://www.facebook.com/recomecargf',
+    label: 'Facebook do Instituto Recomeçar',
+    icon: 'facebook',
+  },
+  {
+    href: 'https://www.youtube.com/@Recomecar360',
+    label: 'YouTube do Instituto Recomeçar',
+    icon: 'youtube',
+  },
+];
+
 const isInstitutionalActive = institutionalLinks.some((link) => isCurrentPage(link.href));
 const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
 ---
 
 <header class="site-header">
-  <div class="header-inner">
-    <a href="/" class="logo-link" aria-label="Instituto Recomeçar — página inicial">
-      <Image
-        src={logoImage}
-        alt="Instituto Recomeçar"
-        width={512}
-        height={484}
-        format="webp"
-        quality="mid"
-        class="site-logo"
-      />
-    </a>
+  <input
+    type="checkbox"
+    id="mobile-menu-toggle"
+    class="sr-only"
+    aria-label="Abrir ou fechar menu de navegação"
+  />
 
-    <input
-      type="checkbox"
-      id="mobile-menu-toggle"
-      class="sr-only"
-      aria-label="Abrir ou fechar menu de navegação"
-    />
+  <div class="topbar">
+    <div class="topbar__inner">
+      <a href="/" class="logo-link" aria-label="Instituto Recomeçar — página inicial">
+        <Image
+          src={logoImage}
+          alt="Instituto Recomeçar"
+          width={512}
+          height={484}
+          format="webp"
+          quality="mid"
+          class="site-logo"
+          loading="eager"
+        />
+      </a>
 
-    <a href="/doe" class="cta-doe">Faça Valer a Pena</a>
-
-    <label for="mobile-menu-toggle" class="menu-toggle" aria-label="Abrir ou fechar menu de navegação">
-      <span class="icon-open" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </span>
-      <span class="icon-close" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </span>
-    </label>
-
-    <nav class="main-nav" aria-label="Navegação principal">
-      <ul class="nav-list">
+      <ul class="topbar__contact" aria-label="Contato">
         <li>
-          <a href="/" aria-current={isCurrentPage('/') ? 'page' : undefined}>Início</a>
+          <span class="topbar__label">E-mail</span>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         </li>
         <li>
-          <a href="/blog" aria-current={isCurrentPage('/blog') ? 'page' : undefined}>Blog</a>
-        </li>
-
-        <li class="nav-dropdown">
-          <details class="dropdown" open={isInstitutionalActive ? true : undefined}>
-            <summary aria-current={isInstitutionalActive ? 'page' : undefined}>
-              Institucional
-            </summary>
-            <ul class="dropdown-menu">
-              {
-                institutionalLinks.map((link) => (
-                  <li>
-                    <a
-                      href={link.href}
-                      aria-current={isCurrentPage(link.href) ? 'page' : undefined}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </details>
-        </li>
-
-        <li class="nav-dropdown">
-          <details class="dropdown" open={isProjectsActive ? true : undefined}>
-            <summary aria-current={isProjectsActive ? 'page' : undefined}>Projetos</summary>
-            <ul class="dropdown-menu">
-              {
-                projectLinks.map((link) => (
-                  <li>
-                    <a
-                      href={link.href}
-                      aria-current={isCurrentPage(link.href) ? 'page' : undefined}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </details>
-        </li>
-
-        <li>
-          <a href="/para-estudantes" aria-current={isCurrentPage('/para-estudantes') ? 'page' : undefined}>
-            Para Estudantes
-          </a>
-        </li>
-        <li>
-          <a href={storeUrl('menu')} target="_blank" rel="noopener noreferrer">Loja</a>
-        </li>
-        <li>
-          <a href="/contato" aria-current={isCurrentPage('/contato') ? 'page' : undefined}>Contato</a>
+          <span class="topbar__label">WhatsApp</span>
+          <a href={whatsappChannelUrl} target="_blank" rel="noopener noreferrer">Siga nosso canal</a>
         </li>
       </ul>
-    </nav>
+
+      <ul class="topbar__social" aria-label="Redes sociais">
+        {
+          socialLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                class={`social-dot social-dot--${link.icon}`}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  {link.icon === 'instagram' && (
+                    <>
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </>
+                  )}
+                  {link.icon === 'linkedin' && (
+                    <>
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect x="2" y="9" width="4" height="12" />
+                      <circle cx="4" cy="4" r="2" />
+                    </>
+                  )}
+                  {link.icon === 'facebook' && (
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  )}
+                  {link.icon === 'youtube' && (
+                    <>
+                      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                      <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                    </>
+                  )}
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <label for="mobile-menu-toggle" class="menu-toggle" aria-label="Abrir ou fechar menu de navegação">
+        <span class="icon-open" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </span>
+        <span class="icon-close" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="navbar__inner">
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li>
+            <a href="/" aria-current={isCurrentPage('/') ? 'page' : undefined}>Início</a>
+          </li>
+          <li>
+            <a href="/blog" aria-current={isCurrentPage('/blog') ? 'page' : undefined}>Blog</a>
+          </li>
+
+          <li class="nav-dropdown">
+            <details class="dropdown" open={isInstitutionalActive ? true : undefined}>
+              <summary aria-current={isInstitutionalActive ? 'page' : undefined}>
+                Institucional
+              </summary>
+              <ul class="dropdown-menu">
+                {
+                  institutionalLinks.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        aria-current={isCurrentPage(link.href) ? 'page' : undefined}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </details>
+          </li>
+
+          <li class="nav-dropdown">
+            <details class="dropdown" open={isProjectsActive ? true : undefined}>
+              <summary aria-current={isProjectsActive ? 'page' : undefined}>Projetos</summary>
+              <ul class="dropdown-menu">
+                {
+                  projectLinks.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        aria-current={isCurrentPage(link.href) ? 'page' : undefined}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </details>
+          </li>
+
+          <li>
+            <a href="/para-estudantes" aria-current={isCurrentPage('/para-estudantes') ? 'page' : undefined}>
+              Para Estudantes
+            </a>
+          </li>
+          <li>
+            <a href={storeUrl('menu')} target="_blank" rel="noopener noreferrer">Loja</a>
+          </li>
+          <li>
+            <a href="/contato" aria-current={isCurrentPage('/contato') ? 'page' : undefined}>Contato</a>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="/doe" class="cta-doe">Faça Valer a Pena</a>
+    </div>
   </div>
 </header>
 
@@ -147,24 +233,30 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
   }
 
   .site-header {
+    --topbar-h: 4.25rem;
     position: sticky;
     top: 0;
     z-index: 40;
     isolation: isolate;
-    background-color: color-mix(in srgb, var(--color-bg) 92%, transparent);
-    border-bottom: 1px solid var(--color-border);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 1px 3px rgb(63 62 64 / 6%);
+    background-color: var(--color-bg);
+    box-shadow: 0 2px 10px rgb(63 62 64 / 10%);
   }
 
-  .header-inner {
-    position: relative;
+  /* ---------- Barra superior: logo, contato e redes ---------- */
+  .topbar {
+    background-color: var(--color-bg);
+    height: var(--topbar-h);
+  }
+
+  .topbar__inner {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 100%;
     max-width: var(--container-max);
     margin-inline: auto;
-    padding: 0.75rem 1.5rem;
+    padding: 0 1.5rem;
   }
 
   .logo-link {
@@ -177,8 +269,57 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
     width: auto;
   }
 
-  .cta-doe {
-    margin-left: auto;
+  .topbar__contact,
+  .topbar__social {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .topbar__contact li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .topbar__label {
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .topbar__contact a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .topbar__contact a:hover,
+  .topbar__contact a:focus-visible {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .social-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    color: #fff;
+    background-color: var(--color-primary);
+    border-radius: 9999px;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .social-dot:hover,
+  .social-dot:focus-visible {
+    color: var(--color-accent-text);
+    background-color: var(--color-accent);
+    outline: none;
   }
 
   .menu-toggle {
@@ -186,7 +327,7 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
     align-items: center;
     justify-content: center;
     padding: 0.5rem;
-    color: var(--color-text);
+    color: var(--color-primary);
     cursor: pointer;
     border-radius: var(--radius-sm);
   }
@@ -202,67 +343,52 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
     display: none;
   }
 
-  #mobile-menu-toggle:checked ~ .menu-toggle .icon-open {
+  .site-header:has(#mobile-menu-toggle:checked) .icon-open {
     display: none;
   }
 
-  #mobile-menu-toggle:checked ~ .menu-toggle .icon-close {
+  .site-header:has(#mobile-menu-toggle:checked) .icon-close {
     display: block;
   }
 
-  .cta-doe {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.5rem 1.25rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--color-accent-text);
-    text-decoration: none;
-    background-color: var(--color-accent);
-    border-radius: 9999px;
-    transition: filter 0.15s ease;
-  }
-
-  .cta-doe:hover {
-    filter: brightness(0.95);
-  }
-
-  .cta-doe:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-  }
-
-  .main-nav {
+  /* ---------- Barra de navegação (vinho) ---------- */
+  .navbar {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    max-height: calc(100dvh - 4rem);
+    max-height: calc(100dvh - var(--topbar-h));
     overflow-y: auto;
-    background-color: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
-    box-shadow: 0 8px 24px rgb(63 62 64 / 10%);
+    background-color: var(--color-primary);
+    box-shadow: 0 10px 24px rgb(63 62 64 / 18%);
   }
 
-  #mobile-menu-toggle:checked ~ .main-nav {
+  .site-header:has(#mobile-menu-toggle:checked) .navbar {
     display: block;
+  }
+
+  .navbar__inner {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: 0.5rem 1rem 1rem;
   }
 
   .nav-list {
     list-style: none;
     margin: 0;
-    padding: 0.5rem 1rem 1rem;
+    padding: 0;
   }
 
   .nav-list > li > a,
   .dropdown > summary {
     display: block;
     padding: 0.75rem 0.5rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #fff;
     text-decoration: none;
     border-radius: var(--radius-sm);
   }
@@ -270,18 +396,14 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
   .nav-list > li > a:hover,
   .nav-list > li > a:focus-visible,
   .dropdown > summary:hover,
-  .dropdown > summary:focus-visible,
-  .dropdown-menu a:hover,
-  .dropdown-menu a:focus-visible {
-    background-color: var(--color-muted);
+  .dropdown > summary:focus-visible {
+    color: var(--color-accent);
     outline: none;
   }
 
   .nav-list > li > a[aria-current='page'],
-  .dropdown > summary[aria-current='page'],
-  .dropdown-menu a[aria-current='page'] {
-    color: var(--color-primary);
-    font-weight: 600;
+  .dropdown > summary[aria-current='page'] {
+    color: var(--color-accent);
   }
 
   .dropdown > summary {
@@ -296,8 +418,8 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
   .dropdown > summary::after {
     content: '';
     display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.45rem;
+    height: 0.45rem;
     margin-left: 0.5rem;
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
@@ -319,48 +441,98 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
     display: block;
     padding: 0.625rem 0.5rem;
     font-size: 0.875rem;
-    color: var(--color-muted-text);
+    color: rgb(255 255 255 / 85%);
     text-decoration: none;
     border-radius: var(--radius-sm);
   }
 
-  @media (min-width: 768px) {
-    .header-inner {
-      flex-wrap: nowrap;
-      gap: 1.5rem;
+  .dropdown-menu a:hover,
+  .dropdown-menu a:focus-visible,
+  .dropdown-menu a[aria-current='page'] {
+    color: var(--color-accent);
+    outline: none;
+  }
+
+  .cta-doe {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: var(--color-accent-text);
+    text-decoration: none;
+    background-color: var(--color-accent);
+    border-radius: 9999px;
+    transition: filter 0.15s ease;
+  }
+
+  .cta-doe:hover {
+    filter: brightness(0.95);
+  }
+
+  .cta-doe:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1024px) {
+    .site-header {
+      --topbar-h: 5.5rem;
+      /* A faixa branca rola para fora; a barra vinho continua fixa no topo. */
+      top: calc(-1 * var(--topbar-h));
+    }
+
+    .topbar__contact {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .topbar__social {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .logo-link .site-logo {
+      height: 3.5rem;
     }
 
     .menu-toggle {
       display: none;
     }
 
-    .cta-doe {
-      order: 3;
-      margin-left: 0;
+    .navbar {
+      display: block;
+      position: static;
+      max-height: none;
+      overflow: visible;
+      box-shadow: none;
+    }
+
+    .navbar__inner {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      padding: 0 1.5rem;
     }
 
     .main-nav {
-      display: block;
-      position: static;
       flex: 1;
-      order: 2;
-      max-height: none;
-      overflow: visible;
-      background: transparent;
-      border: none;
-      box-shadow: none;
     }
 
     .nav-list {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
-      padding: 0;
+      gap: 0.125rem;
+      height: 100%;
     }
 
     .nav-list > li > a,
     .dropdown > summary {
-      padding: 0.5rem 0.75rem;
+      padding: 1.25rem 0.875rem;
+      font-size: 0.8125rem;
       white-space: nowrap;
     }
 
@@ -370,15 +542,31 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
 
     .dropdown-menu {
       position: absolute;
-      top: calc(100% + 0.25rem);
+      top: 100%;
       left: 0;
       z-index: 50;
       min-width: 15rem;
       padding: 0.5rem;
       background-color: var(--color-bg);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      box-shadow: 0 8px 24px rgb(63 62 64 / 12%);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      border-top: 3px solid var(--color-accent);
+      box-shadow: 0 12px 28px rgb(63 62 64 / 18%);
+    }
+
+    .dropdown-menu a {
+      color: var(--color-text);
+      text-transform: none;
+    }
+
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible {
+      color: var(--color-primary);
+      background-color: var(--color-muted);
+    }
+
+    .dropdown-menu a[aria-current='page'] {
+      color: var(--color-primary);
+      font-weight: 600;
     }
 
     .nav-dropdown .dropdown:not([open]) .dropdown-menu {
@@ -390,12 +578,14 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
       display: block;
     }
 
-    .dropdown > summary::after {
-      margin-left: 0.35rem;
-    }
-
-    .dropdown-menu {
-      padding-left: 0;
+    /* Bloco amarelo com borda inclinada, como o carrinho do modelo de referência. */
+    .cta-doe {
+      margin: 0;
+      padding: 0 2rem 0 2.75rem;
+      font-size: 0.875rem;
+      border-radius: 0;
+      clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 0 100%);
+      white-space: nowrap;
     }
   }
 </style>

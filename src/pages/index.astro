@@ -14,9 +14,10 @@ import {
 } from '../lib/jsonld';
 import { getPublishedArticles } from '../lib/blog';
 import relatorioData from '../data/relatorio-atividades.json';
-import heroImage from '../assets/hero-home.webp';
+import heroImage from '../assets/quebrada-equipe.jpg';
 import appImage from '../assets/app-recomecar.png';
 import storeImage from '../assets/loja-opportunita-camiseta.jpg';
+import partnerImage from '../assets/eureka-coworking-hero.png';
 import { storeUrl } from '../lib/store';
 
 const pageTitle = 'Instituto Recomeçar | ONG de Ressocialização e Emprego';
@@ -165,6 +166,53 @@ const governanceCards = [
 
 const publishedArticles = await getPublishedArticles();
 const recentArticles = publishedArticles.slice(0, 3);
+const icons: Record<string, string> = {
+  heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />',
+  handshake: '<path d="M2 12l5-5 4 3 4-3 7 6" /><path d="M7 7l-5 5 8 8 3-3" /><path d="M15 17l3 3 4-4" />',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2" /><line x1="11" y1="18" x2="13" y2="18" />',
+  bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" />',
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />',
+  briefcase: '<rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />',
+  coins: '<circle cx="12" cy="12" r="9" /><path d="M14.5 9a2.5 2 0 0 0-2.5-1.5c-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2A2.5 2 0 0 1 9.5 15" /><line x1="12" y1="6" x2="12" y2="7.5" /><line x1="12" y1="16.5" x2="12" y2="18" />',
+  award: '<circle cx="12" cy="8" r="6" /><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11" />',
+};
+
+const statIcons = ['users', 'briefcase', 'coins', 'award'];
+
+const helpSteps = [
+  {
+    icon: 'heart',
+    title: 'Faça uma doação',
+    text: 'Apoie financeiramente o trabalho de reintegração de egressos do sistema prisional.',
+    href: '/doe',
+    cta: 'Doar agora',
+    external: false,
+  },
+  {
+    icon: 'handshake',
+    title: 'Seja parceiro',
+    text: 'Empresas podem integrar ESG e ODS a um modelo de impacto social com retorno estimado.',
+    href: '/quero-ser-parceiro',
+    cta: 'Quero ser parceiro',
+    external: false,
+  },
+  {
+    icon: 'phone',
+    title: 'Conheça o aplicativo',
+    text: 'Acompanhe, aprenda e conecte-se em um só lugar com o App Recomeçar 360.',
+    href: '/aplicativo',
+    cta: 'Saiba mais',
+    external: false,
+  },
+  {
+    icon: 'bag',
+    title: 'Compre na loja',
+    text: 'Conheça os produtos da Opportunità Store e pague em até 3x no cartão de crédito ou no Pix.',
+    href: storeUrl('home-card'),
+    cta: 'Visitar a loja',
+    external: true,
+  },
+];
 ---
 
 <BaseLayout>
@@ -177,28 +225,33 @@ const recentArticles = publishedArticles.slice(0, 3);
   />
   <JoinAdsScript slot="head" />
 
+  <!-- 1. Hero -->
   <section id="hero" class="hero" aria-label="Apresentação institucional">
-    <Image
-      src={heroImage}
-      alt="Participantes do Instituto Recomeçar em atividade de capacitação profissional"
-      class="hero__bg"
-      width={1920}
-      height={1080}
-      loading="eager"
-      fetchpriority="high"
-      format="webp"
-      quality="mid"
-    />
     <div class="hero__overlay" aria-hidden="true"></div>
-    <div class="hero__content">
-      <p class="hero__eyebrow">Instituto Recomeçar</p>
-      <h1 class="hero__title">
-        Enquanto um egresso volta ao crime, <span class="hero__title-accent">212 milhões de brasileiros</span> continuam presos no medo.
-      </h1>
-      <p class="hero__statement">Nós quebramos esse ciclo.</p>
-      <div class="hero__actions">
-        <a href="/doe" class="btn btn--accent">Seja um Investidor</a>
-        <a href="#dados" class="btn btn--ghost">Saiba mais</a>
+    <div class="container hero__container">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Instituto Recomeçar</p>
+        <h1 class="hero__title">
+          Enquanto um egresso volta ao crime, <span class="hero__title-accent">212 milhões de brasileiros</span> continuam presos no medo.
+        </h1>
+        <p class="hero__statement">Nós quebramos esse ciclo.</p>
+        <div class="hero__actions">
+          <a href="/doe" class="btn btn--accent">Seja um Investidor</a>
+          <a href="#dados" class="btn btn--ghost">Saiba mais</a>
+        </div>
+      </div>
+      <div class="hero__photo">
+        <Image
+          src={heroImage}
+          alt="Participantes do Instituto Recomeçar em atividade de capacitação profissional"
+          class="hero__photo-img"
+          width={1156}
+          height={867}
+          loading="eager"
+          fetchpriority="high"
+          format="webp"
+          quality="mid"
+        />
       </div>
     </div>
   </section>
@@ -211,167 +264,111 @@ const recentArticles = publishedArticles.slice(0, 3);
     </div>
   </aside>
 
-  <section class="store" aria-label="Opportunità Store, a loja online">
-    <div class="container store__inner">
-      <Image
-        src={storeImage}
-        alt="Camiseta azul da Opportunità Store com a frase Nova chance, novo caminho, nova vida e a coruja do Recomeçar"
-        class="store__image"
-        width={400}
-        height={600}
-        loading="lazy"
-        format="webp"
-        quality="mid"
-      />
-      <div class="store__copy">
-        <p class="store__eyebrow">Loja online</p>
-        <h2 class="store__title">Opportunità Store</h2>
-        <p class="store__text">
-          Conheça os produtos da nossa loja online. Pague em até 3x no cartão de crédito ou no Pix.
-        </p>
-      </div>
-      <a
-        href={storeUrl('home-card')}
-        class="btn btn--primary store__cta"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Visitar a loja
-      </a>
-    </div>
-  </section>
-
-  <section id="dados" class="impact" aria-label="Dados de impacto">
-    <div class="container">
-      <h2 class="section-title">Dados de Impacto</h2>
-      <p class="section-lead">
-        Resultados que comprovam o potencial da ressocialização como política pública e investimento social.
-      </p>
-      <ul class="impact__grid">
-        {
-          stats.map((stat) => (
-            <li class="stat-card">
-              <strong class="stat-card__value">{stat.value}</strong>
-              <span class="stat-card__label">{stat.label}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section id="jornada" class="journey" aria-label="Jornada do egresso">
-    <div class="container">
-      <h2 class="section-title">Jornada do Egresso</h2>
-      <p class="section-lead">
-        Um caminho estruturado da reintegração social à inserção sustentável no mercado de trabalho.
-      </p>
-      <ol class="journey__timeline">
-        {
-          journeySteps.map((step, index) => (
-            <li class="journey__step">
-              <span class="journey__number" aria-hidden="true">
-                {index + 1}
-              </span>
-              <h3 class="journey__step-title">{step.title}</h3>
-              <p class="journey__step-text">{step.description}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section id="projetos" class="projects" aria-label="Nossos projetos">
-    <div class="container">
-      <h2 class="section-title section-title--light">Nossos Projetos</h2>
-      <p class="section-lead section-lead--light">
-        Iniciativas que combinam educação, tecnologia, empreendedorismo e liderança comunitária.
-      </p>
-      <ul class="projects__grid">
-        {
-          projects.map((project) => (
-            <li class="project-card">
-              <span class="project-card__tag">{project.tag}</span>
-              <h3 class="project-card__title">{project.title}</h3>
-              <p class="project-card__text">{project.description}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="app" aria-label="Aplicativo Recomeçar 360">
-    <div class="container app__grid">
-      <div class="app__mockup">
-        <div class="app__frame">
+  <!-- 2. Como ajudar + Loja -->
+  <section id="ajude" class="help" aria-label="Como ajudar e Opportunità Store">
+    <div class="container help__grid">
+      <article class="help-card store" aria-label="Opportunità Store, a loja online">
+        <div class="help-card__media">
           <Image
-            src={appImage}
-            alt="Tela do aplicativo Recomeçar 360 em um smartphone"
-            width={390}
-            height={868}
+            src={storeImage}
+            alt="Camiseta azul da Opportunità Store com a frase Nova chance, novo caminho, nova vida e a coruja do Recomeçar"
+            class="help-card__image"
+            width={400}
+            height={600}
+            loading="lazy"
             format="webp"
             quality="mid"
           />
         </div>
-      </div>
-      <div class="app__content">
-        <h2 class="section-title">App Recomeçar 360</h2>
-        <p class="section-lead">
-          Tecnologia a serviço da reintegração: acompanhe, aprenda e conecte-se em um só lugar.
-        </p>
-        <ul class="check-list">
+        <div class="help-card__body">
+          <div class="help-card__head">
+            <div>
+              <p class="store__eyebrow">Loja online</p>
+              <h2 class="help-card__title">Opportunità Store</h2>
+            </div>
+            <a
+              href={storeUrl('home-card')}
+              class="btn btn--accent store__cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visitar a loja
+            </a>
+          </div>
+          <p class="store__text">
+            Conheça os produtos da nossa loja online. Pague em até 3x no cartão de crédito ou no Pix.
+          </p>
+        </div>
+      </article>
+
+      <div class="help__steps">
+        <h2 class="section-title">Como você pode ajudar</h2>
+        <ul class="help-steps">
           {
-            appBenefits.map((benefit) => (
-              <li class="check-list__item">
-                <svg class="check-list__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path
-                    d="M4 10.5 8 14.5 16 6.5"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                {benefit}
+            helpSteps.map((step) => (
+              <li class="help-step">
+                <span class="hex" aria-hidden="true">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={icons[step.icon]} />
+                </span>
+                <div class="help-step__body">
+                  <h3 class="help-step__title">{step.title}</h3>
+                  <p class="help-step__text">{step.text}</p>
+                  <a
+                    href={step.href}
+                    class="help-step__link"
+                    target={step.external ? '_blank' : undefined}
+                    rel={step.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {step.cta}
+                  </a>
+                </div>
               </li>
             ))
           }
         </ul>
-        <a href="/aplicativo" class="btn btn--primary">Saiba mais sobre o app</a>
       </div>
     </div>
   </section>
 
-  <section class="b2b" aria-label="Para empresas">
-    <div class="container b2b__grid">
-      <div class="b2b__content">
-        <h2 class="section-title">Para Empresas</h2>
-        <p class="section-lead">
-          Integre sua estratégia de ESG e ODS a um modelo de impacto social com retorno estimado para a sociedade.
-        </p>
-        <ul class="check-list">
-          {
-            b2bBenefits.map((benefit) => (
-              <li class="check-list__item">
-                <svg class="check-list__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path
-                    d="M4 10.5 8 14.5 16 6.5"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                {benefit}
-              </li>
-            ))
-          }
-        </ul>
-        <a href="/quero-ser-parceiro" class="btn btn--primary">Quero ser parceiro</a>
+  <!-- 3. Para empresas -->
+  <section class="partner" aria-label="Para empresas">
+    <div class="partner__split">
+      <div class="partner__media">
+        <Image
+          src={partnerImage}
+          alt="Espaço de trabalho compartilhado do Eureka Coworking, projeto do Instituto Recomeçar"
+          class="partner__image"
+          width={1200}
+          height={800}
+          loading="lazy"
+          format="webp"
+          quality="mid"
+        />
       </div>
-      <ul class="b2b__cards">
+      <div class="partner__panel">
+        <div class="partner__content">
+          <h2 class="section-title section-title--light">Para Empresas</h2>
+          <p class="partner__lead">
+            Integre sua estratégia de ESG e ODS a um modelo de impacto social com retorno estimado para a sociedade.
+          </p>
+          <ul class="check-list check-list--light">
+            {
+              b2bBenefits.map((benefit) => (
+                <li class="check-list__item">
+                  <svg class="check-list__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4 10.5 8 14.5 16 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  {benefit}
+                </li>
+              ))
+            }
+          </ul>
+          <a href="/quero-ser-parceiro" class="btn btn--accent">Quero ser parceiro</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <ul class="partner__cards">
         {
           b2bCards.map((card) => (
             <li class="mini-card">
@@ -384,17 +381,91 @@ const recentArticles = publishedArticles.slice(0, 3);
     </div>
   </section>
 
-  <section class="report" aria-label="Relatório de atividades">
-    <div class="report__glow" aria-hidden="true"></div>
-    <div class="container report__inner">
-      <div class="report__copy">
-        <h2 class="section-title section-title--light">Relatório de Atividades {homeReport.year}</h2>
+  <!-- 4. Projetos -->
+  <section id="projetos" class="projects" aria-label="Nossos projetos">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <h2 class="section-title">Nossos Projetos</h2>
+        <p class="section-lead">
+          Iniciativas que combinam educação, tecnologia, empreendedorismo e liderança comunitária.
+        </p>
+      </div>
+      <ul class="projects__grid">
+        {
+          projects.map((project, index) => (
+            <li class="project-card">
+              <div class="project-card__top">
+                <span class="project-card__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span class="project-card__tag">{project.tag}</span>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">{project.title}</h3>
+                <p class="project-card__text">{project.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Dados de impacto -->
+  <section id="dados" class="impact" aria-label="Dados de impacto">
+    <div class="container">
+      <div class="section-head section-head--center section-head--light">
+        <h2 class="section-title section-title--light">Dados de Impacto</h2>
         <p class="section-lead section-lead--light">
+          Resultados que comprovam o potencial da ressocialização como política pública e investimento social.
+        </p>
+      </div>
+      <ul class="impact__grid">
+        {
+          stats.map((stat, index) => (
+            <li class="stat-card">
+              <svg class="stat-card__icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[statIcons[index]]} />
+              <strong class="stat-card__value">{stat.value}</strong>
+              <span class="stat-card__label">{stat.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Jornada do egresso -->
+  <section id="jornada" class="journey" aria-label="Jornada do egresso">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <h2 class="section-title">Jornada do Egresso</h2>
+        <p class="section-lead">
+          Um caminho estruturado da reintegração social à inserção sustentável no mercado de trabalho.
+        </p>
+      </div>
+      <ol class="journey__timeline">
+        {
+          journeySteps.map((step, index) => (
+            <li class="journey__step">
+              <span class="hex hex--number" aria-hidden="true">{index + 1}</span>
+              <h3 class="journey__step-title">{step.title}</h3>
+              <p class="journey__step-text">{step.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Relatório de atividades -->
+  <section class="report" aria-label="Relatório de atividades">
+    <div class="container report__grid">
+      <div class="report__copy">
+        <h2 class="section-title">Relatório de Atividades {homeReport.year}</h2>
+        <p class="report__lead">
           Transparência e prestação de contas: conheça os números, histórias e resultados do último ano de atuação.
         </p>
         <div class="report__actions">
-          <a href="/relatorio-de-atividades" class="btn btn--accent">Ver relatório completo</a>
-          <a href={homeReport.pdfUrl} class="btn btn--ghost-light" download>
+          <a href="/relatorio-de-atividades" class="btn btn--primary">Ver relatório completo</a>
+          <a href={homeReport.pdfUrl} class="btn btn--outline" download>
             Baixar PDF
           </a>
         </div>
@@ -412,12 +483,52 @@ const recentArticles = publishedArticles.slice(0, 3);
     </div>
   </section>
 
+  <!-- 8. Aplicativo -->
+  <section class="app" aria-label="Aplicativo Recomeçar 360">
+    <div class="container app__grid">
+      <div class="app__mockup">
+        <div class="app__frame">
+          <Image
+            src={appImage}
+            alt="Tela do aplicativo Recomeçar 360 em um smartphone"
+            width={390}
+            height={868}
+            format="webp"
+            quality="mid"
+          />
+        </div>
+      </div>
+      <div class="app__content">
+        <h2 class="section-title section-title--light">App Recomeçar 360</h2>
+        <p class="app__lead">
+          Tecnologia a serviço da reintegração: acompanhe, aprenda e conecte-se em um só lugar.
+        </p>
+        <ul class="check-list check-list--light">
+          {
+            appBenefits.map((benefit) => (
+              <li class="check-list__item">
+                <svg class="check-list__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 10.5 8 14.5 16 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                {benefit}
+              </li>
+            ))
+          }
+        </ul>
+        <a href="/aplicativo" class="btn btn--accent">Saiba mais sobre o app</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Governança -->
   <section id="governanca" class="governance" aria-label="Governança e transparência">
     <div class="container">
-      <h2 class="section-title">Governança e Transparência</h2>
-      <p class="section-lead">
-        Compromisso com ética, accountability e gestão responsável dos recursos públicos e privados.
-      </p>
+      <div class="section-head section-head--center">
+        <h2 class="section-title">Governança e Transparência</h2>
+        <p class="section-lead">
+          Compromisso com ética, accountability e gestão responsável dos recursos públicos e privados.
+        </p>
+      </div>
       <ul class="governance__grid">
         {
           governanceCards.map((card) => (
@@ -431,10 +542,13 @@ const recentArticles = publishedArticles.slice(0, 3);
     </div>
   </section>
 
+  <!-- 10. Artigos recentes -->
   <section class="articles" aria-label="Artigos recentes">
     <div class="container">
-      <h2 class="section-title">Artigos Recentes</h2>
-      <p class="section-lead">Notícias, reflexões e conteúdos do ecossistema Recomeçar.</p>
+      <div class="section-head section-head--center">
+        <h2 class="section-title">Artigos Recentes</h2>
+        <p class="section-lead">Notícias, reflexões e conteúdos do ecossistema Recomeçar.</p>
+      </div>
       {
         recentArticles.length > 0 ? (
           <ul class="articles__grid">
@@ -448,12 +562,18 @@ const recentArticles = publishedArticles.slice(0, 3);
           <p class="articles__empty">Em breve publicaremos novos artigos.</p>
         )
       }
+      <p class="articles__more">
+        <a href="/blog" class="btn btn--primary">Ver todos os artigos</a>
+      </p>
     </div>
   </section>
 
+  <!-- 11. Perguntas frequentes -->
   <section class="faq" aria-label="Perguntas frequentes">
-    <div class="container">
-      <h2 class="section-title">Perguntas Frequentes</h2>
+    <div class="container faq__grid">
+      <div class="faq__intro">
+        <h2 class="section-title">Perguntas Frequentes</h2>
+      </div>
       <div class="faq__list">
         {
           faqItems.map((item) => (
@@ -461,13 +581,7 @@ const recentArticles = publishedArticles.slice(0, 3);
               <summary class="faq__question">
                 <span>{item.question}</span>
                 <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path
-                    d="M8 5l4 5-4 5"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
+                  <path d="M8 5l4 5-4 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </summary>
               <p class="faq__answer">{item.answer}</p>
@@ -484,45 +598,99 @@ const recentArticles = publishedArticles.slice(0, 3);
     scroll-behavior: smooth;
   }
 
+  section,
+  aside {
+    --section-y: clamp(3.5rem, 8vw, 5.5rem);
+  }
+
   .container {
     width: min(100% - 3rem, var(--container-max));
     margin-inline: auto;
   }
 
+  /* ---------- Tipografia de seção ---------- */
   .section-title {
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
-    font-weight: 700;
-    color: var(--color-primary);
-    margin-bottom: 0.75rem;
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.875rem;
+    font-size: clamp(1.5rem, 3.4vw, 2.125rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3.5rem;
+    height: 4px;
+    background-color: var(--color-accent);
+    border-radius: 2px;
   }
 
   .section-title--light {
-    color: var(--color-bg);
+    color: #fff;
+  }
+
+  .section-head--center {
+    text-align: center;
+  }
+
+  .section-head--center .section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .section-lead {
-    max-width: 42rem;
+    max-width: 44rem;
+    margin-bottom: 0;
     font-size: 1.0625rem;
-    color: var(--color-muted-text);
-    margin-bottom: 2.5rem;
     line-height: 1.7;
+    color: var(--color-muted-text);
+  }
+
+  .section-head--center .section-lead {
+    margin-inline: auto;
   }
 
   .section-lead--light {
     color: rgb(255 255 255 / 88%);
   }
 
+  .section-head {
+    margin-bottom: 3rem;
+  }
+
+  .eyebrow-light {
+    margin-bottom: 0.75rem;
+    font-size: 0.8125rem;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+  }
+
+  /* ---------- Botões ---------- */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.75rem 1.5rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
+    padding: 0.8125rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     text-decoration: none;
     border-radius: 9999px;
     border: 2px solid transparent;
-    transition: filter 0.15s ease, background-color 0.15s ease;
+    transition:
+      filter 0.15s ease,
+      background-color 0.15s ease,
+      color 0.15s ease;
   }
 
   .btn--accent {
@@ -531,7 +699,7 @@ const recentArticles = publishedArticles.slice(0, 3);
   }
 
   .btn--primary {
-    color: var(--color-bg);
+    color: #fff;
     background-color: var(--color-primary);
   }
 
@@ -540,15 +708,25 @@ const recentArticles = publishedArticles.slice(0, 3);
   }
 
   .btn--ghost {
-    color: var(--color-bg);
-    border-color: var(--color-bg);
+    color: #fff;
+    border-color: #fff;
     background-color: transparent;
   }
 
-  .btn--ghost-light {
-    color: var(--color-bg);
-    border-color: rgb(255 255 255 / 60%);
+  .btn--ghost:hover {
+    color: var(--color-primary);
+    background-color: #fff;
+  }
+
+  .btn--outline {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
     background-color: transparent;
+  }
+
+  .btn--outline:hover {
+    color: #fff;
+    background-color: var(--color-primary);
   }
 
   .btn:hover {
@@ -556,63 +734,120 @@ const recentArticles = publishedArticles.slice(0, 3);
   }
 
   .btn:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-foreground);
     outline-offset: 2px;
   }
 
+  /* ---------- Hexágono (ícone e número) ---------- */
+  .hex {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    color: var(--color-accent);
+    background-color: var(--color-primary);
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+  }
+
+  .hex--number {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* ---------- 1. Hero ---------- */
   .hero {
     position: relative;
     display: flex;
     align-items: center;
-    min-height: clamp(28rem, 85vh, 40rem);
+    min-height: clamp(30rem, 72vh, 42rem);
     overflow: hidden;
-  }
-
-  .hero__bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
+    background-color: var(--color-primary);
   }
 
   .hero__overlay {
     position: absolute;
     inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--color-primary) 92%, transparent) 0%,
-      color-mix(in srgb, var(--color-primary) 70%, transparent) 55%,
-      color-mix(in srgb, var(--color-primary) 50%, transparent) 100%
-    );
+    background:
+      radial-gradient(ellipse at 85% 20%, rgb(255 202 0 / 14%), transparent 50%),
+      linear-gradient(120deg, #4d1820 0%, var(--color-primary) 60%, #8a3039 100%);
+  }
+
+  .hero__container {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .hero__photo {
+    position: relative;
+    margin: 0 0 3rem;
+    padding: 0 0 0 0;
+  }
+
+  .hero__photo::before {
+    content: '';
+    position: absolute;
+    right: -0.75rem;
+    bottom: -0.75rem;
+    width: 70%;
+    height: 70%;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-sm);
+  }
+
+  .hero__photo-img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    max-height: 32rem;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 20px 40px rgb(0 0 0 / 30%);
+  }
+
+  @media (min-width: 900px) {
+    .hero__container {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4rem;
+    }
+
+    .hero__photo {
+      margin: 4rem 0.75rem 4rem 0;
+    }
   }
 
   .hero__content {
-    position: relative;
-    z-index: 2;
-    width: min(100% - 3rem, var(--container-max));
-    margin-inline: auto;
-    padding: 4rem 0;
-    color: var(--color-bg);
+    max-width: 46rem;
+    padding: 4rem 0 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .hero__content {
+      padding: 4rem 0;
+    }
   }
 
   .hero__eyebrow {
     margin-bottom: 1rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
+    font-style: italic;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     color: var(--color-accent);
   }
 
   .hero__title {
-    max-width: 16ch;
-    font-size: clamp(2rem, 5vw, 3.25rem);
-    font-weight: 700;
-    line-height: 1.15;
     margin-bottom: 1.25rem;
+    font-size: clamp(2rem, 5vw, 3.375rem);
+    font-weight: 800;
+    line-height: 1.12;
+    color: #fff;
   }
 
   .hero__title-accent {
@@ -620,257 +855,223 @@ const recentArticles = publishedArticles.slice(0, 3);
   }
 
   .hero__statement {
-    max-width: 38rem;
-    font-size: clamp(1.375rem, 3.5vw, 1.9rem);
-    font-weight: 700;
-    line-height: 1.35;
-    color: var(--color-bg);
     margin-bottom: 2rem;
+    padding-left: 1rem;
+    font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+    font-weight: 600;
+    color: rgb(255 255 255 / 92%);
+    border-left: 4px solid var(--color-accent);
   }
 
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
-  .impact {
-    padding: 5rem 0;
-    background-color: var(--color-bg);
-  }
-
+  /* ---------- Anúncio ---------- */
   .home-ad {
     padding: 1.5rem 0;
     background-color: var(--color-bg);
   }
 
-  .store {
-    padding: 2rem 0;
-    background-color: color-mix(in srgb, var(--color-accent) 22%, #ffffff);
-    border-block: 1px solid color-mix(in srgb, var(--color-accent) 55%, #ffffff);
+  /* ---------- 2. Como ajudar ---------- */
+  .help {
+    padding: var(--section-y) 0;
+    background-color: var(--color-bg);
   }
 
-  .store__inner {
+  .help__grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    align-items: center;
-    justify-items: start;
+    gap: 3rem;
+    align-items: start;
   }
 
-  .store__image {
+  .help-card {
+    overflow: hidden;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 6px 24px rgb(63 62 64 / 8%);
+  }
+
+  .help-card__media {
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    background-color: var(--color-muted);
+  }
+
+  .help-card__image {
     width: 100%;
-    max-width: 14rem;
-    height: auto;
-    aspect-ratio: 2 / 3;
+    height: 100%;
     object-fit: cover;
-    object-position: center top;
-    border-radius: 1rem;
-    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    object-position: 50% 18%;
+  }
+
+  .help-card__body {
+    padding: 1.5rem;
+  }
+
+  .help-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
   }
 
   .store__eyebrow {
     margin-bottom: 0.25rem;
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-primary);
   }
 
-  .store__title {
-    margin-bottom: 0.5rem;
-    font-size: clamp(1.5rem, 4vw, 2rem);
+  .help-card__title {
+    font-size: 1.375rem;
     font-weight: 800;
-    color: var(--color-primary);
+    text-transform: uppercase;
+    color: var(--color-foreground);
   }
 
   .store__text {
-    max-width: 38rem;
-    line-height: 1.65;
-    color: #3d3a3b;
-  }
-
-  @media (min-width: 48rem) {
-    .store__inner {
-      grid-template-columns: auto 1fr auto;
-      gap: 2rem;
-    }
-
-    .store__image {
-      width: 11rem;
-    }
-  }
-
-  .impact__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .stat-card {
-    padding: 1.5rem;
-    background-color: var(--color-muted);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    text-align: center;
-  }
-
-  .stat-card__value {
-    display: block;
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
-    font-weight: 700;
-    color: var(--color-primary);
-    margin-bottom: 0.5rem;
-  }
-
-  .stat-card__label {
     font-size: 0.9375rem;
+    line-height: 1.65;
     color: var(--color-muted-text);
   }
 
-  .journey {
-    padding: 5rem 0;
-    background-color: var(--color-muted);
-  }
-
-  .journey__timeline {
-    position: relative;
+  .help-steps {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    list-style: none;
-    padding: 0;
+    gap: 1.75rem;
     margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .journey__step {
-    position: relative;
-    padding: 1.5rem;
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+  .help-step {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
   }
 
-  .journey__number {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    margin-bottom: 1rem;
+  .help-step__title {
+    margin-bottom: 0.375rem;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+  }
+
+  .help-step__text {
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-muted-text);
+  }
+
+  .help-step__link {
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--color-bg);
-    background-color: var(--color-primary);
-    border-radius: 9999px;
-  }
-
-  .journey__step-title {
-    font-size: 1.125rem;
-    font-weight: 700;
     color: var(--color-primary);
-    margin-bottom: 0.5rem;
+    text-decoration: none;
   }
 
-  .journey__step-text {
-    font-size: 0.9375rem;
-    color: var(--color-muted-text);
-    line-height: 1.6;
+  .help-step__link::after {
+    content: ' →';
   }
 
-  .projects {
-    padding: 5rem 0;
-    background-color: var(--color-primary);
+  .help-step__link:hover,
+  .help-step__link:focus-visible {
+    text-decoration: underline;
   }
 
-  .projects__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .project-card {
-    padding: 1.5rem;
-    background-color: color-mix(in srgb, var(--color-bg) 8%, transparent);
-    border: 1px solid rgb(255 255 255 / 14%);
-    border-radius: var(--radius-md);
-  }
-
-  .project-card__tag {
-    display: inline-block;
-    margin-bottom: 0.75rem;
-    padding: 0.25rem 0.625rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-accent-text);
-    background-color: var(--color-accent);
-    border-radius: var(--radius-sm);
-  }
-
-  .project-card__title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-bg);
-    margin-bottom: 0.5rem;
-  }
-
-  .project-card__text {
-    font-size: 0.9375rem;
-    color: rgb(255 255 255 / 85%);
-    line-height: 1.6;
-  }
-
-  .app {
-    padding: 5rem 0;
+  /* ---------- 3. Para empresas ---------- */
+  .partner {
     background-color: var(--color-bg);
   }
 
-  .app__grid {
+  .partner__split {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    align-items: center;
   }
 
-  .app__frame {
-    max-width: 16rem;
-    margin-inline: auto;
-    padding: 0.75rem;
-    background-color: var(--color-muted);
-    border: 4px solid var(--color-primary);
-    border-radius: 2rem;
+  .partner__media {
+    min-height: 16rem;
     overflow: hidden;
   }
 
-  .app__frame :global(img) {
-    border-radius: 1.25rem;
+  .partner__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .partner__panel {
+    display: flex;
+    align-items: center;
+    padding: var(--section-y) 1.5rem;
+    background-color: var(--color-primary);
+  }
+
+  .partner__content {
+    width: 100%;
+    max-width: 36rem;
+  }
+
+  .partner__lead {
+    margin-bottom: 1.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgb(255 255 255 / 90%);
+  }
+
+  .partner__cards {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: var(--section-y) 0;
+    list-style: none;
+  }
+
+  .mini-card {
+    padding: 1.5rem;
+    background-color: #fafafa;
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+  }
+
+  .mini-card__title {
+    margin-bottom: 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .mini-card__text {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-muted-text);
   }
 
   .check-list {
-    list-style: none;
-    padding: 0;
+    display: grid;
+    gap: 0.875rem;
     margin: 0 0 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
   }
 
   .check-list__item {
     display: flex;
-    align-items: flex-start;
     gap: 0.75rem;
-    font-size: 0.9375rem;
+    align-items: flex-start;
+    font-size: 1rem;
+    line-height: 1.55;
     color: var(--color-text);
-    line-height: 1.5;
   }
 
   .check-list__icon {
@@ -879,161 +1080,333 @@ const recentArticles = publishedArticles.slice(0, 3);
     color: var(--color-primary);
   }
 
-  .b2b {
-    padding: 5rem 0;
-    background-color: var(--color-muted);
+  .check-list--light .check-list__item {
+    color: rgb(255 255 255 / 92%);
   }
 
-  .b2b__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    align-items: start;
+  .check-list--light .check-list__icon {
+    color: var(--color-accent);
   }
 
-  .b2b__cards {
+  /* ---------- 4. Projetos ---------- */
+  .projects {
+    padding: var(--section-y) 0;
+    background-color: #f7f7f7;
+  }
+
+  .projects__grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
+    gap: 1.5rem;
     margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .mini-card {
-    padding: 1.25rem;
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     background-color: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
-  .mini-card__title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--color-primary);
-    margin-bottom: 0.375rem;
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgb(63 62 64 / 12%);
   }
 
-  .mini-card__text {
-    font-size: 0.875rem;
-    color: var(--color-muted-text);
-    line-height: 1.5;
-  }
-
-  .report {
+  .project-card__top {
     position: relative;
-    padding: 5rem 0;
-    background-color: var(--color-primary);
-    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    min-height: 7rem;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #5a1d25 100%);
   }
 
-  .report__glow {
+  .project-card__index {
     position: absolute;
-    top: -30%;
-    right: -10%;
-    width: 28rem;
-    height: 28rem;
-    background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
-    opacity: 0.25;
-    filter: blur(40px);
-    pointer-events: none;
+    top: 0.5rem;
+    right: 1rem;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgb(255 255 255 / 16%);
   }
 
-  .report__inner {
+  .project-card__tag {
     position: relative;
-    z-index: 1;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent-text);
+    background-color: var(--color-accent);
+  }
+
+  .project-card__body {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .project-card__title {
+    margin-bottom: 0.625rem;
+    font-size: 1.125rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+  }
+
+  .project-card__text {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-muted-text);
+  }
+
+  /* ---------- 5. Dados de impacto ---------- */
+  .impact {
+    padding: var(--section-y) 0;
+    color: #fff;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgb(255 202 0 / 12%), transparent 55%),
+      linear-gradient(135deg, #5a1d25 0%, var(--color-primary) 100%);
+  }
+
+  .impact .section-head {
+    margin-bottom: 3rem;
+  }
+
+  .impact__grid {
     display: grid;
     grid-template-columns: 1fr;
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .stat-card__icon {
+    margin-bottom: 0.25rem;
+    color: var(--color-accent);
+  }
+
+  .stat-card__value {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .stat-card__label {
+    max-width: 16rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+    color: rgb(255 255 255 / 88%);
+  }
+
+  /* ---------- 6. Jornada ---------- */
+  .journey {
+    padding: var(--section-y) 0;
+    background-color: var(--color-bg);
+  }
+
+  .section-head--split {
+    display: grid;
+    gap: 0.5rem;
+    align-items: end;
+  }
+
+  .section-head--split .section-title {
+    margin-bottom: 0.5rem;
+  }
+
+  .journey__timeline {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .journey__step {
+    padding: 1.75rem 1.5rem;
+    background-color: #fafafa;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .journey__step-title {
+    margin-bottom: 0.625rem;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+  }
+
+  .journey__step-text {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-muted-text);
+  }
+
+  /* ---------- 7. Relatório ---------- */
+  .report {
+    padding: var(--section-y) 0;
+    background-color: #f7f7f7;
+  }
+
+  .report__grid {
+    display: grid;
     gap: 2.5rem;
     align-items: center;
+  }
+
+  .report__lead {
+    max-width: 34rem;
+    margin-bottom: 1.75rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-muted-text);
   }
 
   .report__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .report__stats {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
-    list-style: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .report-stat {
-    padding: 1.25rem;
-    text-align: center;
-    background-color: color-mix(in srgb, var(--color-bg) 10%, transparent);
-    border: 1px solid rgb(255 255 255 / 14%);
-    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.5rem 1.25rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent);
+    border-radius: var(--radius-sm);
   }
 
   .report-stat__value {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-accent);
-    margin-bottom: 0.25rem;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-primary);
   }
 
   .report-stat__label {
-    font-size: 0.8125rem;
-    color: rgb(255 255 255 / 85%);
+    font-size: 0.875rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
+    color: var(--color-muted-text);
   }
 
+  /* ---------- 8. Aplicativo ---------- */
+  .app {
+    padding: var(--section-y) 0;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #5a1d25 100%);
+  }
+
+  .app__grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .app__mockup {
+    display: flex;
+    justify-content: center;
+  }
+
+  .app__frame {
+    width: min(15rem, 70%);
+    overflow: hidden;
+    border: 6px solid rgb(255 255 255 / 22%);
+    border-radius: 2rem;
+    box-shadow: 0 24px 48px rgb(0 0 0 / 30%);
+  }
+
+  .app__lead {
+    margin-bottom: 1.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgb(255 255 255 / 90%);
+  }
+
+  /* ---------- 9. Governança ---------- */
   .governance {
-    padding: 5rem 0;
+    padding: var(--section-y) 0;
     background-color: var(--color-bg);
   }
 
   .governance__grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
+    gap: 1.5rem;
     margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .governance-card {
-    padding: 1.5rem;
+    padding: 1.75rem 1.5rem 2rem;
     text-align: center;
-    background-color: var(--color-muted);
+    background-color: #fafafa;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-top: 4px solid var(--color-accent);
+    border-bottom: 4px solid var(--color-primary);
+    border-radius: var(--radius-sm);
   }
 
   .governance-card__title {
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--color-primary);
     margin-bottom: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-foreground);
   }
 
   .governance-card__text {
     font-size: 0.9375rem;
+    line-height: 1.65;
     color: var(--color-muted-text);
-    line-height: 1.6;
   }
 
+  /* ---------- 10. Artigos ---------- */
   .articles {
-    padding: 5rem 0;
-    background-color: var(--color-muted);
+    padding: var(--section-y) 0;
+    background-color: #f7f7f7;
   }
 
   .articles__grid {
     display: grid;
-    grid-template-columns: 1fr;
     gap: 1.5rem;
-    list-style: none;
-    padding: 0;
     margin: 0;
-    align-items: stretch;
+    padding: 0;
+    list-style: none;
   }
 
   .articles__grid > li {
@@ -1046,27 +1419,47 @@ const recentArticles = publishedArticles.slice(0, 3);
   }
 
   .articles__empty {
+    text-align: center;
     font-size: 0.9375rem;
-    color: var(--color-muted-text);
     font-style: italic;
+    color: var(--color-muted-text);
   }
 
+  .articles__more {
+    margin: 2.5rem 0 0;
+    text-align: center;
+  }
+
+  /* ---------- 11. FAQ ---------- */
   .faq {
-    padding: 5rem 0 6rem;
+    padding: var(--section-y) 0;
     background-color: var(--color-bg);
   }
 
+  .faq__grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .faq__intro .section-lead {
+    margin-bottom: 1.75rem;
+  }
+
   .faq__list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 0.75rem;
   }
 
   .faq__item {
+    background-color: #fafafa;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background-color: var(--color-muted);
-    overflow: hidden;
+    border-radius: var(--radius-sm);
+  }
+
+  .faq__item[open] {
+    border-color: var(--color-primary);
+    background-color: var(--color-bg);
   }
 
   .faq__question {
@@ -1076,14 +1469,19 @@ const recentArticles = publishedArticles.slice(0, 3);
     gap: 1rem;
     padding: 1.125rem 1.25rem;
     font-size: 1rem;
-    font-weight: 600;
-    color: var(--color-text);
+    font-weight: 700;
+    color: var(--color-foreground);
     cursor: pointer;
     list-style: none;
   }
 
   .faq__question::-webkit-details-marker {
     display: none;
+  }
+
+  .faq__question:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 
   .faq__chevron {
@@ -1099,54 +1497,56 @@ const recentArticles = publishedArticles.slice(0, 3);
   .faq__answer {
     padding: 0 1.25rem 1.25rem;
     font-size: 0.9375rem;
-    color: var(--color-muted-text);
     line-height: 1.7;
+    color: var(--color-muted-text);
   }
 
-  @media (min-width: 768px) {
+  /* ---------- Responsivo ---------- */
+  @media (min-width: 640px) {
+    .projects__grid,
+    .partner__cards,
+    .governance__grid,
+    .journey__timeline,
+    .articles__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .impact__grid {
       grid-template-columns: repeat(2, 1fr);
     }
+  }
 
-    .journey__timeline {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      padding-top: 1.5rem;
+  @media (min-width: 900px) {
+    .help__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
     }
 
-    .journey__timeline::before {
-      content: '';
-      position: absolute;
-      top: 2.6rem;
-      left: 12.5%;
-      right: 12.5%;
-      height: 0;
-      border-top: 2px solid var(--color-border);
-      z-index: 0;
+    .partner__split {
+      grid-template-columns: 1fr 1fr;
     }
 
-    .journey__step {
-      z-index: 1;
+    .partner__media {
+      min-height: 32rem;
     }
 
-    .projects__grid {
-      grid-template-columns: repeat(2, 1fr);
+    .partner__panel {
+      padding-inline: clamp(2rem, 5vw, 5rem);
+    }
+
+    .section-head--split {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .report__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
     }
 
     .app__grid {
-      grid-template-columns: 1fr 1.2fr;
-    }
-
-    .b2b__grid {
-      grid-template-columns: 1.1fr 1fr;
-    }
-
-    .b2b__cards {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .report__inner {
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 5rem;
     }
 
     .governance__grid {
@@ -1156,11 +1556,48 @@ const recentArticles = publishedArticles.slice(0, 3);
     .articles__grid {
       grid-template-columns: repeat(3, 1fr);
     }
+
+    .faq__grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+    }
+
+    .faq__intro {
+      position: sticky;
+      top: 6.5rem;
+    }
   }
 
   @media (min-width: 1024px) {
+    .projects__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .partner__cards {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .journey__timeline {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
     .impact__grid {
       grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+
+    .project-card,
+    .faq__chevron {
+      transition: none;
+    }
+
+    .project-card:hover {
+      transform: none;
     }
   }
 </style>
