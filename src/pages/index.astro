@@ -14,7 +14,7 @@ import {
 } from '../lib/jsonld';
 import { getPublishedArticles } from '../lib/blog';
 import relatorioData from '../data/relatorio-atividades.json';
-import heroImage from '../assets/quebrada-equipe.jpg';
+import heroImage from '../assets/hero-grupo-recomecar.jpg';
 import appImage from '../assets/app-recomecar.png';
 import storeImage from '../assets/loja-opportunita-camiseta.jpg';
 import partnerImage from '../assets/eureka-coworking-hero.png';
@@ -245,8 +245,8 @@ const helpSteps = [
           src={heroImage}
           alt="Participantes do Instituto Recomeçar em atividade de capacitação profissional"
           class="hero__photo-img"
-          width={1156}
-          height={867}
+          width={1920}
+          height={1080}
           loading="eager"
           fetchpriority="high"
           format="webp"
@@ -804,9 +804,9 @@ const helpSteps = [
     position: relative;
     width: 100%;
     height: auto;
-    max-height: 32rem;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
-    object-position: 50% 25%;
+    object-position: 50% 30%;
     border-radius: var(--radius-sm);
     box-shadow: 0 20px 40px rgb(0 0 0 / 30%);
   }
