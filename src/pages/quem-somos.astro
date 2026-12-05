@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SEO from '../components/seo/SEO.astro';
 import { SITE_URL } from '../lib/jsonld';
-import heroImage from '../assets/hero-quemsomos.jpg';
+import heroImage from '../assets/hero-quemsomos-palestra.jpg';
 import founderImage from '../assets/founder-placeholder.jpg';
 
 const pageTitle = 'Quem Somos: História e Missão | Instituto Recomeçar';
@@ -126,7 +126,7 @@ const investmentThesisCards = [
   <section class="hero" aria-label="Quem somos">
     <Image
       src={heroImage}
-      alt="Equipe e beneficiários do Instituto Recomeçar"
+      alt="Palestrante do Instituto Recomeçar falando ao microfone durante evento"
       class="hero__bg"
       width={1920}
       height={1080}
@@ -506,6 +506,9 @@ const investmentThesisCards = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 30%;
+    /* Espelhada para o rosto ficar à direita, longe do texto. */
+    transform: scaleX(-1);
     z-index: 0;
   }
 

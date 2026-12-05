@@ -159,7 +159,7 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
           </li>
 
           <li class="nav-dropdown">
-            <details class="dropdown" open={isInstitutionalActive ? true : undefined}>
+            <details class="dropdown">
               <summary aria-current={isInstitutionalActive ? 'page' : undefined}>
                 Institucional
               </summary>
@@ -181,7 +181,7 @@ const isProjectsActive = projectLinks.some((link) => isCurrentPage(link.href));
           </li>
 
           <li class="nav-dropdown">
-            <details class="dropdown" open={isProjectsActive ? true : undefined}>
+            <details class="dropdown">
               <summary aria-current={isProjectsActive ? 'page' : undefined}>Projetos</summary>
               <ul class="dropdown-menu">
                 {
