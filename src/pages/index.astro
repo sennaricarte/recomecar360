@@ -248,10 +248,12 @@ const helpSteps = [
           class="hero__photo-img"
           width={1920}
           height={1080}
+          widths={[420, 640, 900, 1200]}
+          sizes="(min-width: 900px) 44vw, calc(100vw - 3rem)"
           loading="eager"
           fetchpriority="high"
           format="webp"
-          quality="mid"
+          quality={62}
         />
       </div>
     </div>
