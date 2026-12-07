@@ -144,6 +144,9 @@ const socialLinks = [
       <p class="footer-copy">
         &copy; {currentYear} Instituto Recomeçar. Todos os direitos reservados.
       </p>
+      <p class="footer-credit">
+        Site desenvolvido por <a href="https://decolaseo.com.br">The Call SEO</a>
+      </p>
       <a
         class="footer-selo"
         href="https://mapaosc.ipea.gov.br/selo-osc/1324775"
@@ -270,6 +273,23 @@ const socialLinks = [
   .footer-legal a:hover,
   .footer-legal a:focus-visible {
     color: #ffffff;
+    text-decoration: underline;
+    outline: none;
+  }
+
+  .footer-credit {
+    margin: 0;
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 75%);
+  }
+
+  .footer-credit a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .footer-credit a:hover,
+  .footer-credit a:focus-visible {
     text-decoration: underline;
     outline: none;
   }
