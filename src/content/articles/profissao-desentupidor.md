@@ -7,7 +7,7 @@ cluster: "profissoes"
 author: "Senna Ricarte"
 image: "blog/profissao-desentupidor.jpg"
 pubDate: 2026-01-20T14:19:23+00:00
-updatedDate: 2026-10-19T12:00:00+00:00
+updatedDate: 2026-12-28T12:00:00+00:00
 status: "published"
 metaTitle: "Profissão Desentupidor: Como Entrar no Mercado"
 metaDescription: "Veja como é a profissão de desentupidor, a qualificação necessária e as oportunidades de trabalho autônomo ou em empresas de serviços."
@@ -72,7 +72,7 @@ metaDescription: "Veja como é a profissão de desentupidor, a qualificação ne
 
 <p>O mercado oferece duas vias principais:</p>
 
-<ol class="wp-block-list"><li><strong>CLT (Carteira Assinada):</strong> Empresas de saneamento e <a href="https://desentupidoraemcampinas.eco.br/desentupidora-em-campinas/" target="_blank" rel="noreferrer noopener">desentupidoras particulares</a> pagam salário conforme a região e a convenção coletiva da categoria. Alguns oferecem comissões. Consulte a convenção do seu sindicato e os anúncios atuais.</li>
+<ol class="wp-block-list"><li><strong>CLT (Carteira Assinada):</strong> Empresas de saneamento e empresas particulares, como a <a href="https://desentupidoraemcampinas.eco.br/desentupidora-em-campinas/" target="_blank" rel="noreferrer noopener">Desentupidora em Campinas</a>, pagam salário conforme a região e a convenção coletiva da categoria. Alguns oferecem comissões. Consulte a convenção do seu sindicato e os anúncios atuais.</li>
 
 <li><strong>Trabalho por conta própria:</strong> o profissional autônomo define seus preços e depende da sua carteira de clientes. Peça ao menos três orçamentos de desentupidoras da sua região para ter uma referência atual. Para abrir um MEI, consulte no Portal do Empreendedor se a atividade tem enquadramento.</li>
 </ol>

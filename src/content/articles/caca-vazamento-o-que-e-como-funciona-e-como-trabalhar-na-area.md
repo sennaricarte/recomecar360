@@ -9,6 +9,7 @@ image: "blog/caca-vazamento-o-que-e-como-funciona-e-como-trabalhar-na-area.webp"
 imageCredit: "Jan van der Wolf / Pexels"
 imageCreditUrl: "https://www.pexels.com/pt-br/foto/tubos-amarelos-em-parede-texturizada-close-up-40335731/"
 pubDate: 2026-12-01T17:40:00+00:00
+updatedDate: 2026-12-28T12:00:00+00:00
 status: "published"
 metaTitle: "Caça-Vazamento: Como Funciona e Como Trabalhar na Área"
 metaDescription: "Saiba o que é caça-vazamento, como técnicos acham vazamentos sem quebrar paredes, quais sinais observar e como começar a trabalhar na área."
@@ -94,7 +95,7 @@ focusKeyword: "caça vazamento"
 
 <h2>Contratar um profissional</h2>
 
-<p>Se você suspeita de um vazamento, procure uma empresa especializada. Em São Paulo, empresas de desentupimento e serviços ambientais, como a <a href="https://www.universoambiental.eco.br/" target="_blank" rel="noopener">Desentupidora e Dedetizadora em São Paulo - 0800 111 4344 | Universo Ambiental</a>, atuam na região. Ao pedir orçamento, pergunte se o serviço de detecção está incluído.</p>
+<p>Se você suspeita de um vazamento, procure uma empresa especializada. Empresas de desentupimento e serviços ambientais, como a <a href="https://www.universoambiental.eco.br/" target="_blank" rel="noopener">Universo Ambiental</a>, atuam nesse segmento. Ao pedir orçamento, pergunte se o serviço de detecção está incluído.</p>
 
 <p>Antes de fechar, confira:</p>
 
