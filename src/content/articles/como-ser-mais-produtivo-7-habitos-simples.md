@@ -7,6 +7,7 @@ cluster: "emprego-e-cursos"
 author: "Equipe de Comunicação Recomeçar"
 image: "blog/como-ser-mais-produtivo-7-habitos-simples.webp"
 pubDate: 2026-11-23T17:30:00+00:00
+updatedDate: 2026-12-28T12:00:00+00:00
 status: "published"
 metaTitle: "Como Ser Mais Produtivo: 7 Hábitos Práticos Para o Dia a Dia"
 metaDescription: "Descubra 7 hábitos práticos para ser mais produtivo: priorize tarefas, trabalhe em blocos de foco, proteja sua energia e revise a rotina toda semana."
@@ -56,7 +57,7 @@ focusKeyword: "como ser mais produtivo"
 
 <p>Nosso cérebro rende mais quando faz uma coisa de cada vez. Alternar entre mensagens, planilhas e redes sociais cobra um preço. Cada troca exige reorganizar o pensamento, e isso consome tempo e energia.</p>
 
-<p>Uma forma simples de criar foco é trabalhar em ciclos. Para entender o passo a passo, <a href="https://www.passarpelasbarreiras.com.br/tecnica-pomodoro/" target="_blank" rel="noopener">aprenda a gerenciar seu tempo com a técnica pomodoro</a>. O método alterna ciclos curtos de concentração com pausas curtas. No formato clássico, são 25 minutos de trabalho e 5 de descanso. A cada quatro ciclos, você faz uma pausa maior.</p>
+<p>Uma forma simples de criar foco é trabalhar em ciclos. Para entender o passo a passo, vale conhecer a <a href="https://www.passarpelasbarreiras.com.br/tecnica-pomodoro/" target="_blank" rel="noopener">técnica Pomodoro</a>. O método alterna ciclos curtos de concentração com pausas curtas. No formato clássico, são 25 minutos de trabalho e 5 de descanso. A cada quatro ciclos, você faz uma pausa maior.</p>
 
 <p>O método funciona porque reduz a pressão. Em vez de encarar uma tarefa longa, você só precisa se comprometer com 25 minutos. Quase todo mundo consegue isso. Depois de começar, continuar fica mais fácil.</p>
 
